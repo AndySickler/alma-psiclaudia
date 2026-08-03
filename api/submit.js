@@ -1,5 +1,5 @@
-// api/submit.js — Reenvía el resumen al webhook de Make.com (-> Google Sheets)
-// Variable de entorno requerida: WEBHOOK_URL (URL del webhook de Make.com)
+// api/submit.js — Reenvía el resumen al webhook (opcional, -> Google Sheets vía Apps Script o Make.com)
+// Variable de entorno opcional: WEBHOOK_URL
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -16,12 +16,14 @@ export default async function handler(req, res) {
     const payload = {
       timestamp: new Date().toISOString(),
       nombre: data.n || "",
-      ciudad: data.ciudad || "",
       pais: data.pais || "",
-      estilo_apego: data.estilo || "",
-      urgencia: data.urgencia || "",
-      modalidad: data.mod || "",
-      puntos_clave: data.puntos || ""
+      ciudad: data.ciudad || "",
+      motivo: data.m || "",
+      tiempo: data.t || "",
+      area: data.a || "",
+      terapia_previa: data.h || "",
+      expectativas: data.e || "",
+      modalidad: data.mod || ""
     };
 
     await fetch(webhookUrl, {

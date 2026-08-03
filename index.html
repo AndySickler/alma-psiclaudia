@@ -30,7 +30,7 @@
   .summary { background: #fff; border: 2px solid #3D8B7A; border-radius: 14px; padding: 16px; margin-top: 6px; }
   .summary h3 { color: #2D6A5E; font-size: 15px; margin-bottom: 12px; }
   .summary .field { display: flex; gap: 8px; margin-bottom: 7px; font-size: 13px; }
-  .summary .lbl { color: #C4956A; font-weight: 600; min-width: 90px; }
+  .summary .lbl { color: #C4956A; font-weight: 600; min-width: 95px; }
   .summary .val { color: #444; flex: 1; }
   .cta { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
   .cta button, .cta a { border: none; padding: 12px 16px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; text-align: center; text-decoration: none; display: block; }
@@ -57,7 +57,7 @@
 <script>
 const WA_LINK = "https://wa.link/n0zdo9";
 const WELCOME = "Hola, te doy la bienvenida a este espacio. 🌿\n\nSoy Alma, la asistente de Claudia Reyes. Mi propósito con esta conversación es conocerte un poco y darle a Claudia información concreta sobre lo que necesitas.\n\nPara empezar, ¿cómo te llamas?";
-const DISCLAIMER = "Esta exploración es orientativa y no reemplaza una evaluación clínica. La información que compartas es estrictamente confidencial y solo será revisada por Claudia Reyes con fines terapéuticos. Al continuar, aceptas el tratamiento de tus datos personales.";
+const DISCLAIMER = "La información que compartas es estrictamente confidencial y solo será revisada por Claudia Reyes con fines terapéuticos. Al continuar, aceptas el tratamiento de tus datos personales.";
 
 let history = [];
 let finished = false;
@@ -98,10 +98,11 @@ function showTyping() {
 }
 function hideTyping() { if (typingEl) { typingEl.remove(); typingEl = null; } }
 
+const LABELS = { n:"Nombre", pais:"País", ciudad:"Ciudad", m:"Motivo", t:"Tiempo", a:"Área", h:"Terapia previa", e:"Expectativas", mod:"Modalidad" };
+
 function buildSummaryText(d) {
-  const labels = { n:"Nombre", ciudad:"Ciudad", pais:"País", estilo:"Estilo de apego", urgencia:"Urgencia", mod:"Modalidad", puntos:"Puntos clave" };
   return "Resumen de mi conversación con Alma:\n\n" +
-    Object.keys(labels).map(k => `${labels[k]}: ${d[k] || "—"}`).join("\n");
+    Object.keys(LABELS).map(k => `${LABELS[k]}: ${d[k] || "—"}`).join("\n");
 }
 
 async function send() {
@@ -155,12 +156,11 @@ async function send() {
 }
 
 function renderSummary(d) {
-  const labels = { n:"Nombre", ciudad:"Ciudad", pais:"País", estilo:"Estilo de apego", urgencia:"Urgencia", mod:"Modalidad", puntos:"Puntos clave" };
   const wrap = document.createElement("div");
   wrap.className = "summary";
   let html = "<h3>📋 Resumen para Claudia</h3>";
-  for (const k in labels) {
-    html += `<div class="field"><span class="lbl">${labels[k]}:</span><span class="val">${d[k] || "—"}</span></div>`;
+  for (const k in LABELS) {
+    html += `<div class="field"><span class="lbl">${LABELS[k]}:</span><span class="val">${d[k] || "—"}</span></div>`;
   }
   wrap.innerHTML = html;
 

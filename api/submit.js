@@ -16,6 +16,7 @@ export default async function handler(req, res) {
     const payload = {
       timestamp: new Date().toISOString(),
       nombre: data.n || "",
+      edad: data.edad || "",
       pais: data.pais || "",
       ciudad: data.ciudad || "",
       motivo: data.m || "",

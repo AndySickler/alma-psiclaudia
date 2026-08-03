@@ -8,7 +8,6 @@ export default async function handler(req, res) {
 
   const webhookUrl = process.env.WEBHOOK_URL;
   if (!webhookUrl) {
-    // No bloquea al usuario: si no hay webhook configurado, responde OK igual
     return res.status(200).json({ ok: true, note: "WEBHOOK_URL no configurado" });
   }
 
@@ -17,15 +16,12 @@ export default async function handler(req, res) {
     const payload = {
       timestamp: new Date().toISOString(),
       nombre: data.n || "",
-      motivo: data.m || "",
-      tiempo: data.t || "",
-      detonante: data.d || "",
-      area: data.a || "",
-      terapia_previa: data.h || "",
-      expectativas: data.e || "",
+      ciudad: data.ciudad || "",
+      pais: data.pais || "",
+      estilo_apego: data.estilo || "",
+      urgencia: data.urgencia || "",
       modalidad: data.mod || "",
-      disponibilidad: data.disp || "",
-      whatsapp: data.w || ""
+      puntos_clave: data.puntos || ""
     };
 
     await fetch(webhookUrl, {
